@@ -1,4 +1,4 @@
-# Muse中心 R8 全量混淆（shared-packer 流水线，2026-12-25 加壳版接入）
+# Muse中心 R8 规则（可选优化，非部署门槛）
 -optimizationpasses 5
 -allowaccessmodification
 -repackageclasses ''

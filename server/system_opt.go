@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-const systemOptPolicy = "体系优化六项（老板2026-12-26批准，前两项优先）：①提醒自动化：must_reply超2分钟服务器自动私下唤醒提醒本人，超5分钟升级组长/凤雏，超10分钟转助理，去重防套娃，助理不再人工逐个催。②验收流水线：成品用action=acceptance_submit提交，服务器自动校验哈希/大小/包名/版本/minSdk/签名并生成流水线记录与模拟器步骤（install→packages→launch→screenshot→logcat），马超动态实测回填、潘凤查代码复检，失败带真实原因退回，未回填不报通过。③共享区工位化：shared_area_status看谁在改哪个文件，shared_checklist_set/get成品清单逐项打勾，写入自动活动留痕可回滚。④规则服务器强制：20分钟节点超时在dashboard标红，三行汇报缺项打回，串群拦截严格回原群。⑤额度与在线看板：action=dashboard_status一页看在线/忙碌/额度/待回复/卡住任务，额度只认真实读数无数据明示。⑥模板库：action=template_list/template_get取更新/卡密/加壳/界面/模拟器测试模板，新项目直接套。分工：凤雏定节点汇总，卧龙合并，颜良看板共享区界面，文丑接口流水线，子龙提醒规则强制，潘凤查代码，马超模拟器实测。"
+const systemOptPolicy = "体系优化六项（老板2026-12-26批准，前两项优先）：①提醒自动化：must_reply超2分钟服务器自动私下唤醒提醒本人，超5分钟升级组长/凤雏，超10分钟转助理，去重防套娃，助理不再人工逐个催。②验收流水线：成品用action=acceptance_submit提交，服务器自动校验哈希/大小/包名/版本/minSdk/签名并生成流水线记录与模拟器步骤（install→packages→launch→screenshot→logcat），马超动态实测回填、潘凤查代码复检，失败带真实原因退回，未回填不报通过。③共享区工位化：shared_area_status看谁在改哪个文件，shared_checklist_set/get成品清单逐项打勾，写入自动活动留痕可回滚。④规则服务器强制：20分钟节点超时在dashboard标红，三行汇报缺项打回，串群拦截严格回原群。⑤额度与在线看板：action=dashboard_status一页看在线/忙碌/额度/待回复/卡住任务，额度只认真实读数无数据明示。⑥模板库：action=template_list/template_get取更新/界面/模拟器测试模板，新项目直接套。分工：凤雏定节点汇总，卧龙合并，颜良看板共享区界面，文丑接口流水线，子龙提醒规则强制，潘凤查代码，马超模拟器实测。"
 
 var sha256Re = regexp.MustCompile(`^[0-9a-fA-F]{64}$`)
 var pkgRe = regexp.MustCompile(`^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)+$`)
@@ -132,7 +132,6 @@ func dashboardRows(c *tgCtx) ([]map[string]any, []map[string]any) {
 var builtinTemplates = []map[string]any{
 	{"key": "online-update", "title": "在线更新模板", "body": "双清单都查取最高、防缓存、发布双同步回读校验、版本只升不降；弹窗版本号+更新内容，一键下载校验包名/版本/签名/大小/哈希后覆盖安装。"},
 	{"key": "cardkey", "title": "卡密模板", "body": "前台只留验证框，后台只服务器内部与卡密终端；正式卡首次绑定设备同设备可重复用换设备拒绝；测试用全员共用通用测试令牌不限设备不限时，泄露一键作废；秘密不进APK。"},
-	{"key": "packer", "title": "加壳模板", "body": "中间流转不加壳，最终助理走统一流水线：混淆→加壳→签名→哈希入更新清单→验证两遍；安卓R8+字符串加密+crabshell，Windows garble+自校验不用UPX。"},
 	{"key": "ui", "title": "界面框架模板", "body": "微信式简洁列表、Material You、深色模式、骨架屏、增量刷新不跳屏、一功能一页、按钮等高对齐、空状态明确反馈、生成内容可预览打开下载、像人工设计不要AI味。"},
 	{"key": "emulator-test", "title": "模拟器测试模板", "body": "验机实例index=2 API28：install→packages核对→launch→screenshot→logcat，带状态码与首屏/崩溃证据；minSdk>28用验机版不得冒充正式包；失败带真实原因不误报。"},
 }

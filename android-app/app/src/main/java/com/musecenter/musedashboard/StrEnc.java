@@ -1,5 +1,5 @@
 package com.musecenter.musedashboard;
-/** 字符串加密运行时（shared-packer StrEnc）：源码/dex不留关键地址明文。 */
+/** 占位地址解码工具（部署时换成自己的服务器地址）。 */
 public final class StrEnc {
     private StrEnc() {}
     private static final byte[] K = "owner-pack-v1".getBytes(java.nio.charset.StandardCharsets.UTF_8);

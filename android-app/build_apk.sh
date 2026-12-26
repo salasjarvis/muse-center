@@ -22,7 +22,7 @@ rm -rf "$WORK"; mkdir -p "$WORK/compiled" "$WORK/gen" "$WORK/classes" "$WORK/dex
 find app/src/main/java voice/android-lib/java-api "$WORK/gen" -name "*.java" > "$WORK/sources.txt"
 javac -g:none -encoding UTF-8 -source 8 -target 8 -cp "$ANDROID_JAR:app/libs/webkit-classes.jar" -d "$WORK/classes" @"$WORK/sources.txt"
 (cd "$WORK/classes" && jar xf "$OLDPWD/app/libs/webkit-classes.jar" 2>/dev/null || unzip -q -o "$OLDPWD/app/libs/webkit-classes.jar")
-# shared-packer: R8 全量混淆（mapping 归档不外发）
+# R8 优化（可选）
 jar cf "$WORK/classes.jar" -C "$WORK/classes" .
 java -cp "$ANDROID_HOME/cmdline-tools/latest/lib/r8.jar" com.android.tools.r8.R8 --release --min-api 30 --lib "$ANDROID_JAR" --pg-conf proguard-rules.pro --pg-map-output "build/mapping-$VERSION_NAME.txt" --output "$WORK/dex" "$WORK/classes.jar"
 cp "$WORK/unsigned.apk" "$WORK/with-dex.apk"
