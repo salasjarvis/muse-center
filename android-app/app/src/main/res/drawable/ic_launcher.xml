@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 单独设计图标：靛紫底 + 额度仪表盘 + 三张账号卡片叠层 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#3B2E8F" android:pathData="M14,4h80a10,10 0,0 1,10 10v80a10,10 0,0 1,-10 10h-80a10,10 0,0 1,-10 -10v-80a10,10 0,0 1,10 -10z"/>
+    <path android:fillColor="#5B4BD6" android:pathData="M4,58 L104,30 L104,94 a10,10 0,0 1,-10 10 h-80 a10,10 0,0 1,-10 -10 z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M22,66 h64 a6,6 0,0 1,6 6 v10 a6,6 0,0 1,-6 6 h-64 a6,6 0,0 1,-6 -6 v-10 a6,6 0,0 1,6 -6 z"/>
+    <path android:fillColor="#E4E0FF" android:pathData="M28,58 h52 a6,6 0,0 1,6 6 v4 h-64 v-4 a6,6 0,0 1,6 -6 z"/>
+    <path android:strokeColor="#2ED3A6" android:strokeWidth="5" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M26,77 h34"/>
+    <path android:strokeColor="#FFB020" android:strokeWidth="5" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M66,77 h14"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="6" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M30,46 a26,26 0,0 1,48 0"/>
+    <path android:strokeColor="#FFD166" android:strokeWidth="6" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M54,46 L68,32"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M54,46 m-5,0 a5,5 0,1 1,10 0 a5,5 0,1 1,-10 0"/>
+    <path android:fillColor="#2ED3A6" android:pathData="M30,46 m-4,0 a4,4 0,1 1,8 0 a4,4 0,1 1,-8 0"/>
+    <path android:fillColor="#FF7A90" android:pathData="M78,46 m-4,0 a4,4 0,1 1,8 0 a4,4 0,1 1,-8 0"/>
+</vector>

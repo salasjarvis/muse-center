@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root" android:orientation="vertical"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:padding="12dp" android:background="@color/header_start">
+    <TextView android:id="@+id/widget_title" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="Muse中心"
+        android:textColor="@color/on_header" android:textSize="16sp" android:textStyle="bold"/>
+    <TextView android:id="@+id/widget_sub" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="点开查看任务群"
+        android:textColor="@color/on_surface_dark" android:textSize="13sp"/>
+</LinearLayout>

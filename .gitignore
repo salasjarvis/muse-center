@@ -1,0 +1,10 @@
+.env
+*.exe
+*.apk
+*.keystore
+*.jks
+数据/
+软件/
+build/
+*.log
+*token*

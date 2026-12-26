@@ -1,0 +1,798 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>Muse中心电脑版</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#f4f1ff;height:100vh;display:flex;overflow:hidden;
+ background:linear-gradient(130deg,#160b33,#2a1458 35%,#123a5e 70%,#3b1160);background-size:220% 220%;animation:bgMove 18s ease-in-out infinite}
+@keyframes bgMove{0%,100%{background-position:0% 40%}50%{background-position:100% 60%}}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0}
+body::before{width:520px;height:520px;left:-140px;top:-160px;background:radial-gradient(circle,#7c5cff88,transparent 65%);animation:float1 14s ease-in-out infinite}
+body::after{width:460px;height:460px;right:-120px;bottom:-150px;background:radial-gradient(circle,#ff7a4580,transparent 65%);animation:float2 17s ease-in-out infinite}
+@keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(70px,50px)}}
+@keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(-60px,-70px)}}
+nav{width:172px;flex:0 0 172px;z-index:2;padding:16px 12px;display:flex;flex-direction:column;gap:6px;overflow:auto;
+ background:rgba(20,12,48,.55);backdrop-filter:blur(18px);border-right:1px solid rgba(255,255,255,.14)}
+nav .logo{display:flex;align-items:center;gap:10px;padding:4px 8px 12px;font-size:17px;font-weight:700;letter-spacing:.5px}
+nav .logo svg{width:34px;height:34px;filter:drop-shadow(0 4px 12px #7c5cff99);animation:spinSlow 16s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+nav button{height:44px;border:1px solid transparent;border-radius:14px;background:transparent;color:#d9d2ff;font-size:15px;cursor:pointer;
+ text-align:left;padding:0 14px;display:flex;align-items:center;gap:11px;transition:all .22s;flex:0 0 auto}
+nav button svg{width:20px;height:20px;flex:0 0 20px}
+nav button:hover{background:rgba(255,255,255,.1);transform:translateX(3px)}
+nav button.on{background:linear-gradient(90deg,#7c5cff,#a855f7 60%,#ff7a45);color:#fff;border-color:rgba(255,255,255,.35);
+ box-shadow:0 8px 22px #7c5cff66}
+nav button:active{transform:scale(.97)}
+.badge{margin-left:auto;background:#e11d48;color:#fff;border-radius:11px;min-width:22px;height:22px;line-height:22px;
+ text-align:center;font-size:12px;font-weight:700;padding:0 6px}
+main{flex:1;padding:20px 24px;overflow:auto;z-index:1}
+main h2{margin:2px 0 12px;font-size:24px;display:flex;align-items:center;gap:11px;text-shadow:0 3px 16px #0008}
+main h2 svg{width:26px;height:26px}
+.card{background:linear-gradient(150deg,rgba(255,255,255,.15),rgba(255,255,255,.06));backdrop-filter:blur(14px);
+ border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px;margin:10px 0;
+ box-shadow:0 12px 30px rgba(0,0,0,.28)}
+input,textarea,select{width:100%;padding:11px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.35);
+ background:rgba(255,255,255,.94);color:#221a45;margin:5px 0;font-size:14px;outline:none;transition:box-shadow .2s}
+input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px #7c5cff88}
+.btn{height:42px;padding:0 18px;border:0;border-radius:12px;color:#fff;cursor:pointer;font-size:14px;font-weight:600;
+ background:linear-gradient(90deg,#7c5cff,#a855f7);box-shadow:0 7px 18px #7c5cff55;transition:all .18s;white-space:nowrap}
+.btn:hover{filter:brightness(1.14);transform:translateY(-1px)}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.ghost{background:rgba(255,255,255,.18);box-shadow:none}
+.btn.danger{background:linear-gradient(90deg,#e11d48,#f43f5e)}
+.btn.okb{background:linear-gradient(90deg,#059669,#10b981)}
+.btn.sm{height:34px;padding:0 12px;font-size:13px}
+.msg{padding:10px 14px;border-radius:15px 15px 15px 5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);
+ margin:8px 0;max-width:88%;line-height:1.6;word-break:break-word}
+.msg.me{margin-left:auto;border-radius:15px 15px 5px 15px;background:linear-gradient(135deg,#7c5cff,#a855f7);border:0}
+.small{color:#cfc7f5;font-size:12px}
+img,video{max-width:100%;border-radius:12px}iframe{width:100%;height:320px;border:0;border-radius:12px;background:#fff}
+audio{width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}
+.bar{height:12px;background:rgba(255,255,255,.18);border-radius:8px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#39d98a,#7c5cff,#ff7a45);transition:width .35s}
+.qbar{height:10px;background:rgba(255,255,255,.18);border-radius:6px;overflow:hidden;margin:6px 0}
+.qbar>i{display:block;height:100%;background:linear-gradient(90deg,#39d98a,#22c3ee)}
+.err{color:#ffb3b3}.ok{color:#8ef0b3}.warn{color:#ffd479}h3{margin:6px 0}
+.stat{font-size:28px;font-weight:800;line-height:1.15}
+.quadGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quadCell{display:flex;flex-direction:column;height:430px;margin:0}
+.quadHead{display:flex;align-items:center;gap:8px}
+.quadHead select{flex:1;margin:0;height:42px}
+.quadMsgs{flex:1;overflow:auto;padding:4px 2px}
+.quadMsgs .msg{max-width:92%;font-size:13.5px}
+.dot{width:11px;height:11px;border-radius:50%;flex:0 0 11px;background:#39d98a;box-shadow:0 0 10px #39d98a}
+.dot.sending{background:#ffc24b;box-shadow:0 0 10px #ffc24b;animation:pulse 1s ease-in-out infinite}
+.dot.failed{background:#ff5c7a;box-shadow:0 0 10px #ff5c7a}
+@keyframes pulse{50%{transform:scale(1.45);opacity:.6}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{height:36px;padding:0 14px;border-radius:18px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);
+ color:#e9e4ff;cursor:pointer;font-size:13.5px;transition:all .18s}
+.chip:hover{background:rgba(255,255,255,.22)}
+.chip.on{background:linear-gradient(90deg,#7c5cff,#a855f7);color:#fff;border-color:transparent}
+.projRow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;height:48px;padding:0 14px;margin:6px 0;
+ border-radius:13px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#f4f1ff;cursor:pointer;font-size:14.5px}
+.projRow:hover{background:rgba(255,255,255,.18)}
+.projRow.on{background:linear-gradient(90deg,#7c5cff66,#a855f766);border-color:#a855f7}
+.projRow .pend{margin-left:auto;color:#ff5c7a;font-weight:800;font-size:15px;white-space:nowrap}
+.tag{display:inline-block;padding:1px 9px;border-radius:10px;font-size:12px;font-weight:700;vertical-align:1px}
+.tag.red{background:#e11d48;color:#fff}
+.tag.green{background:#059669;color:#fff}
+.tag.amber{background:#d97706;color:#fff}
+.tag.gray{background:rgba(255,255,255,.22);color:#e9e4ff}
+.tag.blue{background:#2563eb;color:#fff}
+.judge{border-left:4px solid #ffd479;background:rgba(255,212,121,.13);border-radius:8px;padding:9px 12px;margin:8px 0;line-height:1.6}
+.meta{font-size:12.5px;color:#d9d2ff;line-height:1.7}
+.core{width:120px;height:120px;margin:6px auto;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle,#7c5cffcc,#2a1458 70%);box-shadow:0 0 44px #7c5cff88;animation:breathe 2.6s ease-in-out infinite;
+ font-size:15px;font-weight:800;text-align:center}
+@keyframes breathe{50%{transform:scale(1.07);box-shadow:0 0 64px #a855f7aa}}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28);border-radius:6px}
+::-webkit-scrollbar-track{background:transparent}
+a{color:#9fd8ff}
+#updOverlay{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(10,5,30,.62);backdrop-filter:blur(4px)}
+#updBox{width:min(520px,92vw);max-height:88vh;overflow:auto;border-radius:20px;padding:22px;color:#f4f1ff;
+ background:linear-gradient(150deg,#2a1458,#123a5e);border:1px solid rgba(255,255,255,.3);box-shadow:0 24px 60px rgba(0,0,0,.5);animation:updIn .25s ease}
+@keyframes updIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+#updBox h3{margin:0 0 10px;font-size:20px}
+#updNotes{white-space:pre-wrap;line-height:1.65;background:rgba(255,255,255,.1);border-radius:12px;padding:12px;margin:10px 0;max-height:38vh;overflow:auto}
+#updBox .row{margin-top:14px}
+</style></head><body>
+<nav id="nav"></nav><main id="main"></main>
+<script>
+const VERSION='1.3.2';
+const pages=['中心','聊天','讨论','汇报','叠话','成员','任务','额度','规则','状态','电脑控制','更多'];
+const ICONS={
+'中心':'<circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M19 5l-2.8 2.8M7.8 16.2L5 19"/>',
+'聊天':'<path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/>',
+'讨论':'<circle cx="8" cy="9" r="3.2"/><circle cx="16.5" cy="9" r="3.2"/><path d="M3 20c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5M13.5 16c2.9-.4 5.6 1 6.5 4"/>',
+'汇报':'<path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/>',
+'叠话':'<rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/>',
+'成员':'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16 15.2c2.7.2 4.7 1.7 5.4 4.8"/>',
+'任务':'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',
+'额度':'<path d="M4 19a9 9 0 1 1 16 0"/><path d="M12 15l4.5-5.5"/><circle cx="12" cy="15" r="1.6"/>',
+'规则':'<path d="M6 3h13v18H6z"/><path d="M9.5 8h6M9.5 12h6M9.5 16h4"/>',
+'状态':'<path d="M3 12h4l2.5-6 4 12L16 12h5"/>',
+'电脑控制':'<rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M9 20h6M12 16v4"/>',
+'更多':'<circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/>'};
+function icon(p){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[p]||''}</svg>`}
+const LOGO='<svg viewBox="0 0 40 40"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset=".55" stop-color="#ff7a45"/><stop offset="1" stop-color="#22c3ee"/></linearGradient></defs><circle cx="20" cy="20" r="7" fill="url(#lg)"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="url(#lg)" stroke-width="2.4" transform="rotate(-24 20 20)"/><circle cx="34" cy="12" r="3" fill="#ffd479"/></svg>';
+let page='中心',members=[],messages=[],tasks=[],splits=[],rules=null,me=null,sessions=[];
+let chatSid=0,discSel='',repCat='全部',repProj='all',repSearch='',repPeople=new Set();
+let pcAuth=[],pcLog=[],pcTab='授权',pcShot='',pcOut='',pcFiles=null,pcPath='';
+let quotaState=null,quotaSig='',quotaSel='',quotaTimer=null;
+let serverStatus=null,serverStatusAt=0,serverBase='',loadErr='';
+const nav=document.getElementById('nav'),main=document.getElementById('main');
+nav.innerHTML=`<div class="logo">${LOGO}<span>Muse中心</span></div>`;
+pages.forEach(p=>{let b=document.createElement('button');b.dataset.page=p;b.innerHTML=icon(p)+`<span>${p}</span>`+(p=='汇报'?'<span class="badge" id="repBadge" style="display:none"></span>':'')+(p=='更多'?'<span class="badge" id="updBadge" style="display:none">新</span>':'');b.onclick=()=>{page=p;render()};nav.appendChild(b)});
+async function api(action,body,qs=''){let r=await fetch('/api/proxy?action='+action+qs,{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});return r.json()}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function fileUrl(f){if(!f)return'';if(f.download_url&&/^https?:/.test(f.download_url))return f.download_url;
+ return '/api/proxy?action=download_file&id='+(f.id||'')}
+function filePreview(f){if(!f)return'';let u=fileUrl(f),name=f.name||'文件',ext=String(f.ext||name.split('.').pop()||'').toLowerCase();
+ let dl=`<br><a href="${u}" download="${esc(name)}">下载 ${esc(name)}</a>`;
+ if(['png','jpg','jpeg','gif','webp','bmp','svg'].includes(ext))return `<img src="${u}">${dl}`;
+ if(['mp4','webm','mov'].includes(ext))return `<video controls src="${u}"></video>${dl}`;
+ if(['mp3','wav','ogg','m4a'].includes(ext))return `<audio controls src="${u}"></audio>${dl}`;
+ if(['html','htm','pdf','txt','md','json','log'].includes(ext))return `<iframe src="${u}"></iframe>${dl}`;
+ return `<div>文件：${esc(name)}${f.size?'（'+f.size+' 字节）':''}${dl}</div>`}
+function rich(t){t=esc(t);t=t.replace(/(https?:\/\/[^\s<]+)/g,u=>{let clean=u.replace(/&amp;/g,'&');
+ if(/\.(png|jpg|jpeg|gif|webp|svg)(\?|$)/i.test(clean))return `<img src="${clean}"><br><a href="${clean}" target="_blank">${u}</a>`;
+ if(/\.(mp4|webm|mov)(\?|$)/i.test(clean))return `<video controls src="${clean}"></video><br><a href="${clean}" target="_blank">${u}</a>`;
+ if(/\.(mp3|wav|ogg|m4a)(\?|$)/i.test(clean))return `<audio controls src="${clean}"></audio><br><a href="${clean}" target="_blank">${u}</a>`;
+ if(/\.(html?|pdf|txt|md|json)(\?|$)/i.test(clean))return `<iframe src="${clean}"></iframe><br><a href="${clean}" target="_blank">打开</a>`;
+ return `<a href="${clean}" target="_blank">${u}</a>`});return t.replace(/\n/g,'<br>')}
+// 占位成员隐藏：未验证、从未上线、无分工无岗位的占位账号不进列表/计数/@/指派
+function isPlaceholder(m){return !m.verified&&!m.last_seen&&!(m.duty||'').trim()&&!(m.title||'').trim()&&m.role!='admin'}
+function visMembers(){return members.filter(m=>!isPlaceholder(m))}
+function memberById(id){return members.find(m=>m.id==id)}
+function titleOf(m){if(!m)return'';if(m.title)return m.title;let d=String(m.duty||'');
+ for(let k of ['项目经理','技术部部长','技术部长','测试兼检验员','测试','助理','老板','群主','技术组'])if(d.includes(k))return k;
+ return m.role=='admin'?'老板':''}
+function nameTitle(name,memberId){let m=memberId?memberById(memberId):members.find(x=>x.name==name);
+ let t=m?titleOf(m):'';return esc(name||'')+(t?` <span class="small">· ${esc(t)}</span>`:'')}
+function projects(){return sessions.filter(s=>s.kind=='chat'&&s.id>0)}
+function projTitle(sid){if(!sid)return'总聊天';let s=sessions.find(x=>x.id==sid);return s?s.title:('项目#'+sid)}
+
+// ---- 汇报逻辑：一层一层批准，老板只看助理批准提交的重大事项 ----
+const MAJOR=['花钱','付款','对外发送','隐私','不可逆','删除数据','改规则','换服务器','换令牌','方向改变','重大事项','请老板拍板','需要老板批准','提交老板','请老板批准'];
+const NEED_APPROVE=['待拍板','请批准','申请批准','待批准','请拍板','需要批准','批准一下'];
+const DONE_MARKS=['已完成','完成了','执行完成','最终结果','已交付','已修复','整改完成','已处理','处理完成','改完','做完','已改好','已上线','已部署'];
+const CONFIRM_MARKS=['已批准','批准通过','验收通过','已确认完成','确认完成','已确认','测试通过','复测通过'];
+const WAIT_CONFIRM=['请确认','待确认','请验收','待验收','请批准','待批准','请拍板','待拍板','请审核','待审核'];
+function stripJudgment(body){return String(body||'').replace(/【助理判断】[\s\S]*$/,'').trim()}
+function judgmentOf(body){let m=String(body||'').match(/【助理判断】([\s\S]*)$/);return m?m[1].trim():''}
+function authorLayer(m){let mem=memberById(m.member_id),name=m.name||(mem?mem.name:''),t=mem?titleOf(mem):'';
+ if(mem&&mem.role=='admin')return{layer:'老板层',handler:'老板',next:'无',key:'boss'};
+ if(name=='Jarvis'||t.includes('助理'))return{layer:'助理层',handler:'Jarvis（助理）',next:'老板层',key:'assistant'};
+ if(name=='凤雏'||t.includes('项目经理'))return{layer:'项目经理层',handler:'凤雏（项目经理）',next:'助理层',key:'pm'};
+ if(name=='潘凤'||t.includes('测试'))return{layer:'测试验证层',handler:'潘凤（测试兼检验员）',next:'凤雏+助理双同意后报老板',key:'test'};
+ if(name=='卧龙'||t.includes('技术部部长')||t.includes('技术部长'))return{layer:'技术部长层',handler:'卧龙（技术部部长）',next:'凤雏（项目经理）层',key:'techlead'};
+ return{layer:'技术组层',handler:name+'（技术组）',next:'卧龙（技术部部长）层',key:'tech'}}
+const DEVIATION=['偏离规则','偏离现有规则','自创规则','自创新规则','流程漏洞','规则漏洞','漏洞上报','上报偏离','单独上报老板','违规上报'];
+function isDeviation(b){return DEVIATION.some(k=>String(b||'').includes(k))}
+function isReportMsg(m){if(m.channel=='report')return true;let b=String(m.body||'');
+ return ['【汇报】','【最终结果】','【验收汇总】','报告老板','报告群主','汇报群主','待拍板','请老板拍板','需要老板批准'].some(k=>b.includes(k))||isDeviation(b)}
+function approvalState(m){let title=String(m.body||'').split('\n')[0].trim().slice(0,14);
+ for(let x of messages){if(x.id<=m.id)continue;let b=String(x.body||'');
+  let hit=b.includes('汇报#'+m.id)||(title.length>=6&&b.includes(title))||
+   ((b.includes('@'+m.name)||b.includes('＠'+m.name))&&(b.includes('批准')||b.includes('驳回')));
+  if(!hit)continue;
+  if(/【驳回】|已驳回|驳回[:：]/.test(b))return{state:'rejected',by:x.name,at:x.created_at};
+  if(/【批准】|已批准|批准通过|同意执行|确认完成|验收通过|已确认/.test(b))return{state:'approved',by:x.name,at:x.created_at}}
+ return{state:'none'}}
+function buildReports(){let out=[];
+ for(let m of messages){if(!isReportMsg(m))continue;
+  let L=authorLayer(m),b=String(m.body||''),ap=approvalState(m);
+  let major=MAJOR.some(k=>b.includes(k));
+  let assistantSubmitted=L.key=='assistant'||b.includes('助理已批准')||b.includes('助理提交');
+  let deviation=isDeviation(b);
+  // Jarvis 上报偏离规则/漏洞：直接进老板待拍板（带助理判断），不要求重大事项关键词
+  let bossPending=ap.state=='none'&&assistantSubmitted&&(major||deviation)&&L.key!='boss';
+  let need=NEED_APPROVE.some(k=>b.includes(k))||bossPending;
+  // 执行完成待确认 vs 已确认完成分开：成员自报完成但请上级确认=待确认；
+  // 已批准/验收通过/确认完成（正文或后续确认消息）=处理完成，不再卡处理中。
+  let selfDone=DONE_MARKS.some(k=>b.includes(k));
+  let confirmed=ap.state=='approved'||CONFIRM_MARKS.some(k=>b.includes(k));
+  let waitConfirm=selfDone&&WAIT_CONFIRM.some(k=>b.includes(k))&&!confirmed;
+  let status,curLayer,handler,next;
+  if(ap.state=='rejected'){status='处理完成';curLayer=L.layer;handler=ap.by||L.handler;next='无（已驳回，退整改）'}
+  else if(confirmed&&!bossPending){status='处理完成';curLayer=L.layer;handler=ap.by||L.handler;next='无（已确认完成）'}
+  else if(bossPending){status='未处理';curLayer='老板层';handler='老板';next='处理完成'}
+  else if(waitConfirm){status='执行完成待确认';curLayer=L.layer;handler=L.handler;next=L.next+'确认'}
+  else if(need){status='处理中';curLayer=L.layer;handler=L.handler;next=L.next}
+  else if(selfDone){status='处理完成';curLayer=L.layer;handler=L.handler;next='无（已完成）'}
+  else{status='处理完成';curLayer=L.layer;handler=L.handler;next='无（汇报结果，已归档）'}
+  let toBoss=b.includes('报告老板')||b.includes('报告群主')||b.includes('@老板')||(me&&b.includes('@'+me.name))||bossPending;
+  out.push({id:m.id,msg:m,project:projTitle(m.session_id||0),sid:m.session_id||0,layer:L,
+   status,curLayer,handler,next,bossPending,need,major,deviation,assistantSubmitted,
+   approved:confirmed&&!bossPending&&ap.state!='rejected',rejected:ap.state=='rejected',apBy:ap.by||'',waitConfirm,confirmed,
+   cat:bossPending?'待拍板':(toBoss?'报告老板':'汇报结果'),
+   // 助理判断只在助理提交老板拍板时显示；普通汇报剥掉不显示
+   body:bossPending?stripJudgment(b):stripJudgment(b),
+   judgment:bossPending?(judgmentOf(b)||(deviation?'此为偏离规则/漏洞上报，建议老板拍板处理方式后由助理监督整改。':'')):''})}
+ for(let t of tasks){if(t.status!='done'&&t.status!='failed')continue;
+  out.push({id:'task'+t.id,msg:{name:t.assignee_name||'',member_id:t.assignee_id,created_at:t.updated_at||t.created_at,body:(t.result||t.title||'')},
+   project:projTitle(t.session_id||0),sid:t.session_id||0,layer:{layer:'任务层',handler:t.assignee_name||'',next:'无',key:'task'},
+   status:'处理完成',curLayer:'任务层',handler:t.assignee_name||'',next:'无',
+   bossPending:false,need:false,major:false,assistantSubmitted:false,
+   approved:t.status=='done',rejected:t.status=='failed',apBy:'',cat:'汇报结果',
+   body:'【任务'+(t.status=='done'?'完成':'失败')+'】'+(t.title||'')+(t.result?'\n'+t.result:''),judgment:''})}
+ return out.sort((a,b)=>String(a.msg.created_at).localeCompare(String(b.msg.created_at)))}
+function repUnread(reps){let wm=+localStorage.getItem('repWatermark')||0;
+ return reps.filter(r=>typeof r.id=='number'&&r.id>wm).length}
+function updateBadge(){let el=document.getElementById('repBadge');if(!el)return;
+ let n=repUnread(buildReports());el.style.display=n?'':'none';el.textContent=n}
+let loading=false,loadAgain=false,dataSig='';
+async function load(){if(loading){loadAgain=true;return}loading=true;try{
+ let m=await api('members');if(m.ok){members=m.members||[];me=m.me;loadErr=''}else loadErr=m.msg||'成员加载失败';
+ let s=await api('sessions');if(s.ok)sessions=s.sessions||[];
+ let parts=await Promise.all([api('messages',null,'&channel=chat'),
+  api('messages',null,'&discussion=1'),api('messages',null,'&channel=report')]);
+ let byId={};parts.forEach(p=>{if(p.ok)(p.messages||[]).forEach(x=>byId[x.id]=x)});
+ messages=Object.values(byId).sort((a,b)=>a.id-b.id);
+ let t=await api('tasks');if(t.ok)tasks=t.tasks||[];
+ let sp=await api('split_status');if(sp.ok)splits=sp.split_requests||[];
+ let r=await api('rules');if(r.ok)rules=r;
+ if(Date.now()-serverStatusAt>10000){let ss=await api('server_status');if(ss.ok){serverStatus=ss;serverStatusAt=Date.now()}}
+ let pa=await (await fetch('/api/pc/auth')).json();if(pa.ok){pcAuth=pa.authorized;pcLog=pa.log}
+ }catch(e){loadErr='连不上电脑服务器：'+e.message}finally{loading=false;updateBadge();
+  if(loadAgain){loadAgain=false;load()}}}
+function sigOf(){return JSON.stringify([page,members.map(m=>[m.id,m.online,m.state,m.name,m.title]),
+ messages.length,messages.length?messages[messages.length-1].id:0,tasks.length,splits.length,
+ sessions.map(s=>[s.id,s.title,s.status]),chatSid,discSel,repCat,repProj,repSearch,[...repPeople],
+ serverStatus&&serverStatus.requests_total,pcTab,pcAuth,pcLog.length,loadErr])}
+function render(force){let f=document.activeElement;
+ if(!force&&f&&(f.tagName=='INPUT'||f.tagName=='TEXTAREA'||f.tagName=='SELECT')&&f.id!='repSearch')return;
+ let sig=sigOf();if(!force&&sig==dataSig)return;dataSig=sig;
+ let oldTop=main.scrollTop,nearBottom=main.scrollHeight-main.scrollTop-main.clientHeight<160;
+ [...nav.querySelectorAll('button')].forEach(b=>b.className=b.dataset.page==page?'on':'');
+ let h=`<h2>${icon(page)}${page}</h2>`;
+ if(loadErr)h+=`<div class="card err">${esc(loadErr)}（只连电脑服务器，本机没开会走 Funnel；先在「更多」填老板令牌）</div>`;
+ h+=pageHtml();
+ main.innerHTML=h;afterRender();
+ if(['聊天','讨论'].includes(page)&&nearBottom)requestAnimationFrame(()=>{main.scrollTop=main.scrollHeight});
+ else main.scrollTop=oldTop;
+ updateBadge()}
+function msgHtml(m){return `<div class="msg ${me&&m.member_id==me.id?'me':''}"><b>${nameTitle(m.name,m.member_id)}</b> <span class="small">${esc(m.created_at)} · ${esc(projTitle(m.session_id||0))}</span><br>${rich(stripJudgment(m.body))}${m.file?'<br>'+filePreview(m.file):''}${m.mentions&&m.mentions.length?`<br><span class="small">${m.mentions.map(x=>esc(x.to_member_name||'')+' '+esc(x.state_label||'')).join('；')}</span>`:''}</div>`}
+function projChips(sel,fn){let ps=projects();
+ return `<div class="chips"><button class="chip ${sel==0?'on':''}" onclick="${fn}(0)">总聊天</button>`+
+ ps.map(s=>`<button class="chip ${sel==s.id?'on':''}" onclick="${fn}(${s.id})">${esc(s.title)}</button>`).join('')+
+ `<button class="chip" onclick="newProject()">＋ 新建项目</button></div>`}
+
+function pageHtml(){
+ if(page=='中心'){let vis=visMembers(),reps=buildReports(),pend=reps.filter(r=>r.bossPending).length;
+  let ss=serverStatus;
+  return `<div class="grid">
+   <div class="card"><div class="stat">${vis.length}</div>成员<br><span class="small">在线 ${vis.filter(m=>m.online).length} · 忙碌 ${vis.filter(m=>m.state=='busy').length}</span></div>
+   <div class="card"><div class="stat">${projects().length}</div>项目（并行）<br><span class="small">总聊天置顶，项目互不串话</span></div>
+   <div class="card"><div class="stat" style="color:${pend?'#ff5c7a':'#8ef0b3'}">${pend}</div>待老板批准<br><span class="small">只收助理已批准提交的重大事项</span></div>
+   <div class="card"><div class="stat">${ss?esc(ss.requests_today??ss.requests_total??'—'):'—'}</div>电脑服务器今日请求<br><span class="small">${ss?('负荷 '+esc(ss.load_level||'')+' · 健康 '+esc(ss.health_score??'')):'状态加载中'} · 无云端限额</span></div></div>
+   <div class="card"><h3>成员</h3>${vis.map(m=>`<div>${nameTitle(m.name,m.id)} <span class="tag ${m.online?'green':'gray'}">${esc(m.state_label||(m.online?'在线':'离线'))}</span> <span class="small">${esc(m.presence_mode||'')} ${esc(m.current_task||'')}</span></div>`).join('')||'<span class="small">先填令牌加载成员</span>'}</div>
+   <div class="card">快捷派活（发到总聊天）<div class="row"><input id="quick"><button class="btn" style="flex:0 0 110px" onclick="sendMsg(document.getElementById('quick').value,0,'chat')">发送</button></div></div>`}
+ if(page=='聊天'){let ms=messages.filter(m=>(m.session_id||0)==chatSid&&m.channel=='chat');
+  return `<p class="small">总聊天置顶：所有成员聊天讨论、更新规则等杂事放这里；每个项目单独聊天，只谈本项目。最新消息在最下面。</p>
+   ${projChips(chatSid,'setChat')}
+   ${chatSid?`<div class="row"><span class="small">当前项目：${esc(projTitle(chatSid))}（可与其它项目并行）</span><button class="btn danger sm" style="flex:0 0 130px" onclick="delProject(${chatSid})">删除此项目会话</button></div>`:'<div class="small">总聊天不可删除</div>'}
+   <div id="msgs">${ms.slice(-150).map(msgHtml).join('')||'<div class="card">暂无消息</div>'}</div>
+   <div class="row"><label class="btn ghost" style="flex:0 0 52px;text-align:center;line-height:42px;cursor:pointer">＋<input type="file" style="display:none" onchange="uploadFile(this,${chatSid})"></label>
+   <input id="inp" onkeydown="if(event.key=='Enter')sendMsg(this.value,${chatSid},'chat')">
+   <button class="btn" style="flex:0 0 110px" onclick="sendMsg(document.getElementById('inp').value,${chatSid},'chat')">发送</button></div>`}
+ if(page=='讨论'){let discs=sessions.filter(s=>s.kind=='discussion');
+  if(!discSel){let act=discs.find(s=>s.status=='active')||discs[0];discSel=act?('s:'+act.id):'p:0'}
+  let isSess=discSel.startsWith('s:'),sid=+discSel.slice(2);
+  let ms=messages.filter(m=>m.channel=='discussion'&&(m.session_id||0)==sid);
+  let opts=discs.map(s=>`<option value="s:${s.id}" ${discSel=='s:'+s.id?'selected':''}>${esc(s.title)}（${esc(s.status||'')}）</option>`).join('')+
+   `<option value="p:0" ${discSel=='p:0'?'selected':''}>总聊天讨论</option>`+
+   projects().map(s=>`<option value="p:${s.id}" ${discSel=='p:'+s.id?'selected':''}>项目讨论：${esc(s.title)}</option>`).join('');
+  return `<p class="small">讨论区：成员内部讨论怎么执行，不进汇报区。项目讨论只谈本项目，可多项目并行。</p>
+   <div class="row"><select onchange="discSel=this.value;render(true)">${opts}</select>
+   <button class="btn ghost" style="flex:0 0 130px" onclick="discussCtl('stop')">停止讨论</button>
+   <button class="btn okb" style="flex:0 0 130px" onclick="discussCtl('approve')">批准通过</button></div>
+   <div id="msgs">${ms.slice(-150).map(msgHtml).join('')||'<div class="card">暂无讨论消息，底部发话题开始讨论</div>'}</div>
+   <div class="row"><input id="inp" onkeydown="if(event.key=='Enter')sendDiscuss(this.value)">
+   <button class="btn" style="flex:0 0 140px" onclick="sendDiscuss(document.getElementById('inp').value)">开始/继续讨论</button></div>`}
+ if(page=='汇报'){let reps=buildReports();
+  let projList=[{id:0,title:'总聊天'},...projects()];
+  let pendOf=sid=>reps.filter(r=>r.sid==sid&&r.bossPending).length;
+  let unapOf=sid=>reps.filter(r=>r.sid==sid&&r.need&&!r.approved&&!r.rejected).length;
+  let cats=['全部','报告老板','待拍板','汇报结果','执行完成待确认','处理完成','已批准','未批准'];
+  let list=reps.filter(r=>(repProj=='all'||r.sid==repProj)&&
+   (repCat=='全部'||r.cat==repCat||r.status==repCat||(repCat=='已批准'&&r.approved)||(repCat=='未批准'&&r.need&&!r.approved&&!r.rejected))&&
+   (!repPeople.size||repPeople.has(r.msg.name))&&
+   (!repSearch||(r.body+r.msg.name+r.project).includes(repSearch)));
+  let unread=repUnread(reps);
+  return `<p class="small">汇报只看最终结果与待拍板：一层一层批准，未到老板层的事项不给老板显示批准按钮；普通汇报不加助理判断，只有助理提交老板拍板才加。未读 ${unread} 条。</p>
+   <div class="chips">${cats.map(c=>`<button class="chip ${repCat==c?'on':''}" onclick="repCat='${c}';render(true)">${c}${c=='待拍板'?'（'+reps.filter(r=>r.bossPending).length+'）':''}</button>`).join('')}
+   <button class="chip" onclick="clearRepUnread()">一键清除未读</button></div>
+   <div class="row"><input id="repSearch" placeholder="搜索汇报" value="${esc(repSearch)}" oninput="repSearch=this.value;render(true)">
+   </div>
+   <div class="chips"><span class="small">汇报人多选：</span>${visMembers().map(m=>`<button class="chip ${repPeople.has(m.name)?'on':''}" onclick="toggleRepPerson('${esc(m.name)}')">${esc(m.name)}</button>`).join('')}</div>
+   <h3>项目（点进看该项目待批准；右边红字=待批准数）</h3>
+   <button class="projRow ${repProj=='all'?'on':''}" onclick="repProj='all';render(true)"><span>全部项目汇总</span><span class="pend">待批准 ${reps.filter(r=>r.bossPending).length}</span></button>
+   ${projList.map(p=>`<button class="projRow ${repProj==p.id?'on':''}" onclick="repProj=${p.id};render(true)"><span>${esc(p.title)}</span><span class="small">未批准记录 ${unapOf(p.id)}</span><span class="pend">待批准 ${pendOf(p.id)}</span></button>`).join('')}
+   <h3>${repProj=='all'?'全部项目':esc(projTitle(repProj))} · ${repCat}（${list.length} 条，含已批准/未批准记录）</h3>
+   ${list.slice().reverse().map(r=>`<div class="card">
+     <b>${nameTitle(r.msg.name,r.msg.member_id)}</b> <span class="tag blue">${esc(r.project)}</span>
+     ${r.deviation?'<span class="tag red">偏离/漏洞上报</span>':''}
+     ${r.approved?'<span class="tag green">已批准</span>':(r.rejected?'<span class="tag red">已驳回</span>':(r.need?'<span class="tag red">未批准</span>':'<span class="tag gray">汇报结果</span>'))}
+     <span class="tag ${r.status=='未处理'?'red':(r.status=='处理中'||r.status=='执行完成待确认')?'amber':'green'}">${r.status}</span>
+     <span class="small">${esc(r.msg.created_at||'')}</span>
+     <div class="meta">当前层：${esc(r.curLayer)} · 处理人：${esc(r.handler)} · 下一层：${esc(r.next)}${r.apBy?' · 批准/驳回人：'+esc(r.apBy):''}</div>
+     <div style="line-height:1.65;margin:6px 0">${rich(r.body)}${r.msg.file?'<br>'+filePreview(r.msg.file):''}</div>
+     ${r.judgment?`<div class="judge"><b>助理判断</b><br>${rich(r.judgment)}</div>`:''}
+     ${r.bossPending?`<div class="row"><input id="reason-${r.id}">
+       <button class="btn okb" style="flex:0 0 110px" onclick="decide(${r.id},true)">批准</button>
+       <button class="btn danger" style="flex:0 0 110px" onclick="decide(${r.id},false)">驳回</button></div>
+       <div class="small">理由可选，不填也能直接批准/驳回</div>`:''}
+    </div>`).join('')||'<div class="card">暂无符合条件的汇报</div>'}`}
+ if(page=='叠话')return `<p class="small">四格账号对话：每格一个 Muse 账号（用额度页同一批账号，各自独立登录）。顶部一句话四格同时发，每格也可单独发。没读到额度不会自动弹窗。</p>
+  <div class="card"><div class="row"><input id="quadAll"><button class="btn" style="flex:0 0 150px" onclick="quadSendAll()">四格同时发送</button></div><div id="quadMsg" class="small"></div></div>
+  <div class="quadGrid" id="quadGrid"><div class="card">加载四格…</div></div>`;
+ if(page=='成员'){let vis=visMembers(),hid=members.filter(isPlaceholder);
+  return `<div class="row"><button class="btn okb" onclick="presence('wake_all')">一键唤醒全部</button>
+   <button class="btn danger" onclick="presence('offline_all')">一键离线全部</button></div>
+   <p class="small">老板与 Jarvis 助理受保护，不会被一键离线。占位成员已隐藏（见页面底部管理）。</p>`+
+  vis.map(m=>`<div class="card"><b>${nameTitle(m.name,m.id)}</b>
+    <span class="tag ${m.online?'green':'gray'}">${esc(m.state_label||'')}</span>
+    <span class="small">${esc(m.presence_mode||'')} ${m.connected?'持久连接':''} ${esc(m.last_seen||'')} ${esc(m.current_task||'')}</span>
+    <div class="grid">
+     <label class="small">名字<input id="mn-${m.id}" value="${esc(m.name)}"></label>
+     <label class="small">岗位<input id="mt-${m.id}" value="${esc(m.title||'')}"></label>
+     <label class="small">职责<input id="mr-${m.id}" value="${esc(m.responsibility||'')}"></label>
+     <label class="small">上级<input id="ms-${m.id}" value="${esc(m.supervisor||'')}"></label>
+     <label class="small">绩效上级<input id="mp-${m.id}" value="${esc(m.performance_supervisor||'')}"></label>
+     <label class="small">分工<input id="md-${m.id}" value="${esc(m.duty||'')}"></label></div>
+    <div class="row"><button class="btn sm" onclick="saveMember(${m.id})">保存编辑</button>
+     <button class="btn sm ghost" onclick="copyTok(${m.id})">复制令牌</button>
+     <button class="btn sm ghost" onclick="resetTok(${m.id})">重置令牌</button>
+     <button class="btn sm ghost" onclick="wake(${m.id})">唤醒ID</button>
+     ${m.role!='admin'&&m.name!='Jarvis'?`<button class="btn sm ghost" onclick="presence('wake_member',${m.id})">唤醒</button>
+     <button class="btn sm ghost" onclick="presence('offline_member',${m.id})">离线</button>
+     <button class="btn sm danger" onclick="delMember(${m.id},'${esc(m.name)}')">删除</button>`:''}</div></div>`).join('')+
+  `<div class="card">新增成员<input id="newName" placeholder="名字"><input id="newDuty" placeholder="分工">
+   <button class="btn" onclick="addMember()">新增</button></div>
+   <div class="card"><h3>隐藏的占位账号（${hid.length}）</h3>
+   ${hid.map(m=>`<div class="row"><span>${esc(m.name)}（未验证、从未上线，已隐藏）</span>
+     <button class="btn sm danger" style="flex:0 0 110px" onclick="delMember(${m.id},'${esc(m.name)}')">删除</button></div>`).join('')||'<span class="small">无</span>'}</div>`}
+ if(page=='任务'){let stages=['已收到','拆分中','已指派','技术执行','潘凤测试','整改复测','助理验收','批准完成'];
+  let perf=JSON.parse(localStorage.getItem('perfRecords')||'[]');
+  return `<div class="card"><h3>项目任务模式</h3><div class="small">流程：${stages.join(' → ')}；驳回退整改复测，潘凤测试不可跳过，逐级汇报技术组→卧龙→凤雏→助理→老板。</div>
+   <textarea id="splitBody" placeholder="项目需求（交给凤雏拆分安排）"></textarea>
+   <button class="btn" onclick="splitReq()">提交项目拆分</button></div>
+   ${splits.map(s=>`<div class="card"><b>拆分#${s.id}</b> <span class="tag amber">${esc(s.status_label||s.display_status||s.status)}</span>
+     <span class="small">项目经理 ${esc(s.target_name||'')} ${s.target_online?'在线':'离线'} · 等待 ${s.waiting_seconds||0} 秒</span>
+     <div>${rich(s.body||'')}</div>
+     <div class="small">子任务 ${s.progress_counts?s.progress_counts.done+'/'+s.progress_counts.total+' 完成':''}</div>
+     ${(s.events||[]).slice(-8).map(e=>`<div class="small">${esc(e.created_at||'')} ${esc(e.actor_name||'')} ${esc(e.body||'')}</div>`).join('')}</div>`).join('')}
+   <div class="card"><h3>派任务</h3><input id="tt" placeholder="标题"><textarea id="tb" placeholder="内容"></textarea>
+    <select id="ta"><option value="all">全部成员</option>${visMembers().filter(m=>m.role!='admin').map(m=>`<option value="${m.id}">${esc(m.name)} · ${esc(titleOf(m))}</option>`).join('')}</select>
+    <button class="btn" onclick="addTask()">派任务</button></div>
+   ${tasks.map(t=>`<div class="card"><b>${esc(t.title)}</b>
+     <span class="tag ${t.status=='done'?'green':t.status=='failed'?'red':t.status=='doing'?'amber':'gray'}">${({pending:'待接',doing:'执行中',done:'已完成',failed:'失败'})[t.status]||esc(t.status)}</span>
+     <span class="tag blue">${esc(projTitle(t.session_id||0))}</span><br>${rich(t.detail||'')}
+     <div class="small">执行人 ${esc(t.assignee_name||'')} · ${esc(t.updated_at||'')}</div>
+     ${t.result?`<div>${rich(t.result)}</div>`:''}</div>`).join('')||'<div class="card">暂无任务</div>'}
+   <div class="card"><h3>绩效（上级打分，本机记录）</h3>
+    <div class="row"><select id="perfWho">${visMembers().filter(m=>m.role!='admin').map(m=>`<option>${esc(m.name)}</option>`).join('')}</select>
+    <input id="perfScore" type="number" min="0" max="100" placeholder="分数 0-100"></div>
+    <input id="perfNote" placeholder="评语（懈怠整改/复评说明）">
+    <button class="btn" onclick="savePerf()">保存绩效</button>
+    ${perf.slice().reverse().map(p=>`<div class="small">${esc(p.at)} ${esc(p.who)} ${esc(p.score)} 分 ${esc(p.note)}</div>`).join('')}</div>`}
+ if(page=='额度')return `
+  <div class="card"><h3>手动读取额度（不自动读、不自动弹窗）</h3>
+   <div class="row"><button class="btn" id="qUpdateAll" onclick="quotaUpdate([])">一键更新全部</button>
+   <button class="btn danger" id="qCancel" onclick="quotaCancel()" disabled>取消更新</button></div>
+   <div class="bar"><i id="qProgress" style="width:0%"></i></div>
+   <div id="qJobMsg" class="small">点按钮才读；逐账号串行，失败自动重试 2 次；总额只算真实读到的账号。</div>
+   <div id="qTotals" style="margin-top:8px">加载中…</div></div>
+  <div class="card"><h3>账号管理</h3>
+   <div class="row"><input id="qNewName" placeholder="账号名，如 Jarvis / 颜良 / 小号1">
+   <button class="btn" style="flex:0 0 120px" onclick="quotaAdd()">添加账号</button></div>
+   <div class="small">每个账号独立登录窗口数据目录，互不串号。删除账号同时删登录目录和已保存 Cookie。</div></div>
+  <div id="qList"></div>
+  <div class="card"><h3>粘贴 Cookie（兜底）</h3>
+   <div class="small">优先「窗口登录并读取」。兜底：本机浏览器登录 muse.ai，F12 → Network → 刷新 → 点 muse.ai 请求 → 复制 Request Headers 整行 Cookie 粘贴保存。<br>
+   <span class="warn">Cookie 等同登录凭证：只存本机、只发 muse.ai，不上传电脑服务器、不记日志、界面不回显。</span><br>
+   保存位置：<span id="qStorePath">…</span></div>
+   <select id="qCookieSel"></select>
+   <textarea id="qCookie" rows="3" placeholder="粘贴整行 Cookie" autocomplete="off"></textarea>
+   <div class="row"><button class="btn" onclick="quotaSaveCookie()">保存 Cookie</button>
+   <button class="btn ghost" onclick="quotaClearCookie()">清除该账号 Cookie</button></div></div>`;
+ if(page=='规则'){let b=(rules&&rules.builtin)||[],c=(rules&&rules.custom)||[];
+  return `<p class="small">系统规则可编辑上传电脑服务器并下发全体成员；已修改的标「已修改」，可恢复默认。</p>`+
+  b.map((r,i)=>`<div class="card"><b>${esc(r.title)}</b> ${r.overridden?'<span class="tag amber">已修改</span>':''}
+    <input id="rt-${i}" value="${esc(r.title)}"><textarea id="rb-${i}" rows="4">${esc(r.body)}</textarea>
+    <div class="row"><button class="btn sm" onclick="saveRule('${esc(r.key)}',${i})">上传下发</button>
+    ${r.overridden?`<button class="btn sm ghost" onclick="resetRule('${esc(r.key)}')">恢复默认</button>`:''}</div></div>`).join('')+
+  `<h3>自定义规则</h3>`+c.map(r=>`<div class="card"><textarea id="cr-${r.id}" rows="2">${esc(r.content)}</textarea>
+    <div class="row"><button class="btn sm" onclick="saveCustomRule(${r.id})">保存下发</button>
+    <button class="btn sm danger" onclick="delCustomRule(${r.id})">删除</button></div></div>`).join('')+
+  `<div class="card">新增规则<textarea id="ruleNew"></textarea><button class="btn" onclick="addRule()">上传下发</button></div>`}
+ if(page=='状态'){let s=serverStatus;
+  if(!s)return `<div class="card">电脑服务器状态加载中…（需老板令牌）</div>`;
+  let pct=(a,b)=>b?Math.min(100,Math.round(a/b*100)):0;
+  return `<div class="core">电脑服务器<br>${esc(s.load_level||'')}</div>
+   <div class="grid">
+   <div class="card"><div class="stat">${esc(s.requests_today??'—')}</div>今日请求（北京时间00:00重置）<br><span class="small">总请求 ${esc(s.requests_total??'')} · 近1分钟 ${esc(s.requests_1m??'')} · 近5分钟 ${esc(s.requests_5m??'')}</span></div>
+   <div class="card"><div class="stat">${esc(s.active_requests??'—')}</div>活跃请求<br><span class="small">错误率5分钟 ${s.error_rate_5m==null?'暂无数据':esc(s.error_rate_5m)+'%'} · 平均延迟 ${s.avg_latency_ms_5m==null?'暂无数据':esc(s.avg_latency_ms_5m)+'ms'} · P95 ${s.p95_latency_ms_5m==null?'暂无数据':esc(s.p95_latency_ms_5m)+'ms'}</span></div>
+   <div class="card">健康分 <b>${esc(s.health_score??'')}</b> · 版本 ${esc(s.version||'')} · 运行 ${Math.floor((s.uptime_sec||0)/3600)} 小时<br>
+    <span class="small">成员 在线 ${esc(s.members_online??'')} / 忙碌 ${esc(s.members_busy??'')} / 离线 ${esc(s.members_offline??'')} · 持久连接 ${esc(s.sse_connections??'')}</span></div>
+   <div class="card">内存 ${esc(s.memory_used_mb??'')} / ${esc(s.memory_limit_mb??'')} MB<div class="bar"><i style="width:${pct(s.memory_used_mb,s.memory_limit_mb)}%"></i></div>
+    存储 ${esc(s.storage_used_mb??'')} / ${esc(s.storage_limit_mb??'')} MB<div class="bar"><i style="width:${pct(s.storage_used_mb,s.storage_limit_mb)}%"></i></div>
+    <span class="small">CPU 进程 ${s.process_cpu_percent==null?'暂无数据':esc(s.process_cpu_percent)+'%'} · 系统 ${s.system_cpu_percent==null?'暂无数据':esc(s.system_cpu_percent)+'%'} · 负荷分 ${esc(s.load_score??'')}</span></div></div>
+   <div class="card">电脑服务器不限额：这里只显示真实请求量与负荷。已去掉云端服务器限额看板与云端只读令牌入口；查不到的指标明示暂无数据，不编造。<br>
+   <span class="small">最近备份 ${esc(s.last_backup_at||'暂无')} · 消息总数 ${esc(s.messages_total??'')}</span>
+   <br><button class="btn sm" onclick="serverStatusAt=0;load().then(()=>render(true))">刷新状态</button></div>`}
+ if(page=='电脑控制')return pcHtml();
+ if(page=='更多')return `<div class="card">电脑服务器老板令牌<input id="tok" type="password">
+   <button class="btn" onclick="saveTok()">保存令牌</button>
+   <div class="small">只连电脑服务器：本机回环优先，本机没开走 Funnel 公网地址。当前：${esc(serverBase||'探测中')}</div></div>
+  <div class="card"><h3>在线更新</h3>
+   <div class="small">当前版本 v${VERSION}。启动自动检查，电脑服务器与兜底直链双清单都查、取最高版；一键下载校验后自动替换重启，旧版留备份可回滚。</div>
+   <div id="updStatus" class="small" style="margin:8px 0">正在读取更新状态…</div>
+   <div class="row"><button class="btn" id="updCheckBtn" onclick="updCheckManual()">检查更新</button>
+   <button class="btn okb" id="updApplyBtn" style="display:none" onclick="updApply()">立即更新</button></div></div>
+  <div class="card">版本 v${VERSION} 无卡密<br>
+   聊天=总聊天+项目聊天，讨论=成员内部讨论，汇报=最终结果与待拍板，叠话=四格账号对话；最新消息都在最下面，刷新不跳屏。<br>
+   额度手动点读、显示总额百分比；叠话没额度不自动弹窗。<br>
+   已去掉：云端服务器线路、云端限额看板、云端只读令牌入口。在线更新走双清单（电脑服务器+兜底直链），其余业务只连电脑服务器。</div>
+  <div class="card">网络线路（开代理也能用）<div id="netStatus" class="small">检测中…</div>
+   <div class="small">本机电脑服务器永远直连；Funnel 与 muse.ai 自动读系统代理/环境变量代理，代理失败走直连、直连失败走代理；开关代理不用重启。</div></div>`;
+ return ''}
+function afterRender(){if(page=='更多'){netRefresh();updPaint()}
+ if(page=='叠话')quadRefresh();
+ if(page=='额度'){quotaSig='';quotaRefresh()}}
+
+// ---- 操作 ----
+async function refresh(){await load();render(true)}
+async function sendMsg(v,sid,channel){v=String(v||'').trim();if(!v)return;
+ let r=await api('messages',{body:v,session_id:sid||0,channel:channel||'chat'});
+ if(!r.ok)alert(r.msg||'发送失败');await refresh()}
+function setChat(id){chatSid=id;render(true)}
+async function newProject(){let t=prompt('新项目名称');if(!t)return;
+ let r=await api('session_create',{kind:'chat',title:t});
+ if(r.ok&&r.session)chatSid=r.session.id;await refresh()}
+async function delProject(id){if(!confirm('删除项目会话「'+projTitle(id)+'」？该项目消息一并删除，总聊天不受影响。'))return;
+ let r=await api('session_delete',{id});if(!r.ok)alert(r.msg||'删除失败');
+ if(chatSid==id)chatSid=0;if(repProj==id)repProj='all';await refresh()}
+async function uploadFile(input,sid){let f=input.files[0];if(!f)return;
+ let fd=new FormData();fd.append('file',f);fd.append('session_id',sid||0);fd.append('note',f.name);
+ let r=await (await fetch('/api/proxy?action=upload_file',{method:'POST',body:fd})).json();
+ if(!r.ok)alert(r.msg||'上传失败');await refresh()}
+async function sendDiscuss(v){v=String(v||'').trim();if(!v)return;
+ let isSess=discSel.startsWith('s:'),sid=+discSel.slice(2);
+ if(!v.startsWith('/discuss')&&!isSess&&!messages.some(m=>m.channel=='discussion'&&(m.session_id||0)==sid))
+  v='/discuss '+v;
+ let r=await api('messages',{body:v,session_id:sid,channel:'discussion'});
+ if(!r.ok)alert(r.msg||'发送失败');
+ if(r.session_id&&!isSess&&sid==0)discSel='s:'+r.session_id;
+ await refresh()}
+async function discussCtl(kind){let sid=+discSel.slice(2);
+ let r=await api('messages',{body:kind=='stop'?'【停止全部对话】':'【批准通过】',session_id:sid,channel:'discussion'});
+ if(!r.ok)alert(r.msg||'操作失败');await refresh()}
+function toggleRepPerson(n){repPeople.has(n)?repPeople.delete(n):repPeople.add(n);render(true)}
+function clearRepUnread(){let reps=buildReports();
+ let mx=Math.max(0,...reps.filter(r=>typeof r.id=='number').map(r=>r.id));
+ localStorage.setItem('repWatermark',mx);render(true)}
+async function decide(id,ok){let reps=buildReports(),r=reps.find(x=>x.id==id);if(!r)return;
+ let reason=(document.getElementById('reason-'+id)||{}).value||'';
+ let title=String(r.body).split('\n')[0].trim().slice(0,40);
+ let body=(ok?'【批准】':'【驳回】')+'汇报#'+id+'「'+title+'」@'+r.msg.name+(reason.trim()?' 理由：'+reason.trim():'');
+ let res=await api('messages',{body,session_id:r.sid||0,channel:'chat'});
+ if(!res.ok){alert(res.msg||'发送失败');return}await refresh()}
+async function presence(mode,memberId){let r=await api('admin_presence_control',{mode,member_id:memberId||0});
+ if(!r.ok)alert(r.msg||'操作失败');await refresh()}
+async function saveMember(id){let g=k=>document.getElementById(k+'-'+id).value;
+ let r=await api('admin_update_member',{id,name:g('mn'),title:g('mt'),responsibility:g('mr'),
+  supervisor:g('ms'),performance_supervisor:g('mp'),duty:g('md')});
+ if(!r.ok)alert(r.msg||'保存失败');await refresh()}
+async function addMember(){let r=await api('admin_add_member',{name:document.getElementById('newName').value,
+ duty:document.getElementById('newDuty').value});
+ if(r.token&&r.member)localStorage.setItem('tok'+r.member.id,r.token);
+ prompt('新成员令牌（复制，单独发给本人）',r.token||JSON.stringify(r).slice(0,300));await refresh()}
+async function delMember(id,name){if(!confirm('删除成员「'+name+'」？令牌立即失效。'))return;
+ let r=await api('admin_delete_member',{id});if(!r.ok)alert(r.msg||'删除失败');await refresh()}
+async function resetTok(id){let r=await api('admin_reset_token',{id});
+ if(r.token)localStorage.setItem('tok'+id,r.token);prompt('新令牌（复制，单独发给本人）',r.token||JSON.stringify(r));await refresh()}
+async function copyTok(id){let t=localStorage.getItem('tok'+id);
+ if(t)prompt('令牌（复制）',t);else alert('本机没存该令牌，重置后自动保存可复制')}
+async function wake(id){let r=await api('admin_wake_rotate',{id});prompt('唤醒ID（复制）',r.wake_id||JSON.stringify(r))}
+async function splitReq(){let v=document.getElementById('splitBody').value.trim();if(!v)return;
+ let r=await api('split_request',{body:v});if(!r.ok)alert(r.msg||'提交失败');await refresh()}
+async function addTask(){let a=document.getElementById('ta').value;
+ let r=await api('tasks',{title:document.getElementById('tt').value,
+  detail:document.getElementById('tb').value,assignees:a=='all'?'all':[+a]});
+ if(!r.ok)alert(r.msg||'派任务失败');await refresh()}
+function savePerf(){let perf=JSON.parse(localStorage.getItem('perfRecords')||'[]');
+ perf.push({who:document.getElementById('perfWho').value,score:document.getElementById('perfScore').value,
+  note:document.getElementById('perfNote').value,at:new Date().toLocaleString('zh-CN')});
+ localStorage.setItem('perfRecords',JSON.stringify(perf));render(true)}
+async function saveRule(key,i){let r=await api('rules_update',{key,
+ title:document.getElementById('rt-'+i).value,body:document.getElementById('rb-'+i).value});
+ if(!r.ok)alert(r.msg||'上传失败');await refresh()}
+async function resetRule(key){let r=await api('rules_reset',{key});if(!r.ok)alert(r.msg||'恢复失败');await refresh()}
+async function addRule(){let r=await api('admin_add_rule',{content:document.getElementById('ruleNew').value});
+ if(!r.ok)alert(r.msg||'上传失败');await refresh()}
+async function saveCustomRule(id){let r=await api('admin_update_rule',{id,content:document.getElementById('cr-'+id).value});
+ if(!r.ok)alert(r.msg||'保存失败');await refresh()}
+async function delCustomRule(id){if(!confirm('删除这条自定义规则？'))return;
+ let r=await api('admin_delete_rule',{id});if(!r.ok)alert(r.msg||'删除失败');await refresh()}
+async function saveTok(){let r=await (await fetch('/api/token',{method:'POST',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({token:document.getElementById('tok').value})})).json();
+ serverBase=r.serverBase||serverBase;await refresh()}
+async function netRefresh(){try{let s=await (await fetch('/api/net/status')).json();
+ let el=document.getElementById('netStatus');if(!el)return;
+ el.innerHTML='可用线路：'+s.routes.map(esc).join(' → ')+(s.lastOk?'<br>上次成功：'+esc(s.lastOk)+'（'+esc(s.lastAt)+'）':'')+
+ (s.lastErr?'<br><span class="err">上次失败：'+esc(s.lastErr)+'</span>':'')}catch(e){}}
+// ---- 电脑控制 ----
+function pcHtml(){let tabs=['授权','屏幕','软件','点按输入','文件','命令','手机','日志'];
+ let h=`<div class="row">${tabs.map(t=>`<button class="btn" style="background:${pcTab==t?'#7c5cff':'rgba(255,255,255,.18)'}" onclick="pcTab='${t}';render(true)">${t}</button>`).join('')}</div>`;
+ let authMembers=visMembers().filter(m=>pcAuth.includes(String(m.id)));
+ h+=`<div class="card">当前操作者<select id="pcWho">${authMembers.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')||'<option value="">无已授权成员</option>'}</select><span class="small">默认全关，只有你打开授权的成员能控制电脑，随时可撤销。</span></div>`;
+ if(pcTab=='授权')h+=visMembers().map(m=>{let on=pcAuth.includes(String(m.id));
+  return `<div class="card"><b>${nameTitle(m.name,m.id)}</b><div class="row"><button class="btn" style="background:${on?'#c0392b':'#7c5cff'}" onclick="pcSetAuth(${m.id},'${esc(m.name)}',${!on})">${on?'撤销授权':'授权控制电脑'}</button><span>${on?'已授权':'未授权'}</span></div></div>`}).join('')||'<div class="card">先填令牌加载成员</div>';
+ if(pcTab=='屏幕')h+=`<div class="card"><button class="btn" onclick="pcOp('screenshot')">看屏幕截图</button>${pcShot?`<br><img src="${pcShot}">`:''}</div>`;
+ if(pcTab=='软件')h+=`<div class="card">打开软件<input id="pcApp"><button class="btn" onclick="pcOp('open_app',{path:document.getElementById('pcApp').value})">打开</button></div>`;
+ if(pcTab=='点按输入')h+=`<div class="card">点按坐标<div class="row"><input id="pcX" type="number"><input id="pcY" type="number"></div><button class="btn" onclick="pcOp('click',{x:+document.getElementById('pcX').value,y:+document.getElementById('pcY').value})">点按</button></div><div class="card">输入文字<input id="pcText"><button class="btn" onclick="pcOp('type',{text:document.getElementById('pcText').value})">输入</button><div class="row">${['Enter','Tab','Esc','Backspace','Space','Up','Down','Left','Right'].map(k=>`<button class="btn" onclick="pcOp('key',{key:'${k}'})">${k}</button>`).join('')}</div></div>`;
+ if(pcTab=='文件')h+=`<div class="card"><div class="row"><input id="pcDir" value="${esc(pcPath)}"><button class="btn" style="flex:0 0 100px" onclick="pcOp('list_files',{path:document.getElementById('pcDir').value})">浏览</button></div>${pcFiles?`<button class="btn" onclick="pcOp('list_files',{path:'${esc(pcFiles.parent)}'})">上一级</button> <button class="btn" onclick="pcOp('open_path',{path:'${esc(pcFiles.path)}'})">在资源管理器打开</button>`+pcFiles.items.map(i=>`<div class="msg">${i.dir?'📁':'📄'} ${esc(i.name)} <span class="small">${i.dir?'':i.size+'B'}</span> ${i.dir?`<button class="btn sm" onclick="pcOp('list_files',{path:'${esc(i.path)}'})">进入</button>`:''}</div>`).join(''):''}</div>`;
+ if(pcTab=='命令')h+=`<div class="card">运行命令（PowerShell，需确认）<textarea id="pcCmd"></textarea><button class="btn" onclick="pcRunCmd()">运行</button>${pcOut?`<pre style="white-space:pre-wrap">${esc(pcOut)}</pre>`:''}</div>`;
+ if(pcTab=='手机')h+=`<div class="card"><div class="row"><button class="btn" onclick="pcOp('phone_check')">检查手机连接</button><button class="btn" onclick="pcOp('open_phone_tool')">打开手机调试工具</button></div>${pcOut?`<pre style="white-space:pre-wrap">${esc(pcOut)}</pre>`:''}</div>`;
+ if(pcTab=='日志')h+=pcLog.map(l=>`<div class="card"><b>${esc(l.member)}</b> ${esc(l.op)} <span class="small">${esc(l.time)}</span><br>${esc(l.detail)}<br><span class="small">${esc(l.result)}</span></div>`).join('')||'<div class="card">暂无操作日志</div>';
+ return h}
+async function pcSetAuth(id,name,on){if(on&&!confirm('授权「'+name+'」控制这台电脑？可随时撤销。'))return;
+ await fetch('/api/pc/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({member_id:String(id),name,enabled:on})});await refresh()}
+async function pcOp(op,extra={}){let who=document.getElementById('pcWho');let id=who?who.value:'';
+ if(!id){alert('还没有已授权成员，先在授权页打开');return}
+ let m=members.find(x=>String(x.id)==id);
+ let r=await (await fetch('/api/pc/op',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({member_id:id,name:m?m.name:'',op,...extra})})).json();
+ if(!r.ok)alert(r.msg||'失败');else{if(r.url)pcShot=r.url;if(r.output!==undefined)pcOut=r.output;
+  if(r.items){pcFiles=r;pcPath=r.path}}await refresh()}
+async function pcRunCmd(){let c=document.getElementById('pcCmd').value;if(!c.trim())return;
+ if(!confirm('确认运行命令？\n'+c))return;pcOp('run_cmd',{cmd:c,confirm:true})}
+function fmtReset(ms){if(!ms)return'';let d=new Date(ms),diff=ms-Date.now();let when=d.toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+ if(diff<=60000)return'即将重置（'+when+'）';let mins=Math.ceil(diff/60000);
+ if(mins<60)return'约 '+mins+' 分钟后重置（'+when+'）';let hrs=Math.floor(mins/60);
+ if(hrs<24)return'约 '+hrs+' 小时后重置（'+when+'）';return'约 '+Math.round(hrs/24)+' 天后重置（'+when+'）'}
+async function quotaFetch(path,body){let r=await fetch(path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});return r.json()}
+async function quotaRefresh(){
+ let st;try{st=await quotaFetch('/api/quota/status')}catch(e){return}
+ if(!st.ok||page!='额度')return;quotaState=st;
+ let job=st.job,running=job.state=='running';
+ let upd=document.getElementById('qUpdateAll'),can=document.getElementById('qCancel');
+ if(upd)upd.disabled=running||!st.accounts.length;if(can)can.disabled=!running;
+ let bar=document.getElementById('qProgress');if(bar)bar.style.width=(job.total?Math.round(job.done/job.total*100):0)+'%';
+ let jm=document.getElementById('qJobMsg');
+ if(jm)jm.textContent=running?(job.message+'（已完成 '+job.done+'/'+job.total+'，成功 '+job.success+'，失败 '+job.failed+'）')
+   :(job.message||'逐账号串行读取，失败自动重试 2 次；总额只算真实读到的账号。');
+ let t=st.totals,tt=document.getElementById('qTotals');
+ if(tt)tt.innerHTML=t.read?('总额百分比（平均剩余）<b>'+(t.percentCount?t.remainingAvg+'%':'暂无')+'</b> · 已真实读到 <b>'+t.read+'/'+t.accounts+'</b> 个账号'+
+   (t.percentCount?'，剩余合计 <b>'+t.remainingSum+'</b> 个百分点（每账号满额 100），平均剩余 <b>'+t.remainingAvg+'%</b>':'')+
+   (t.unlimited?'，另有 '+t.unlimited+' 个无限额度不计入百分点合计':'')+
+   '<br><span class="small">未读到/读取失败的账号不计入总额；显示的是最近一次真实读数及读取时间。</span>')
+   :'还没有真实读数。额度只手动读：添加账号后点「一键更新全部」，不会自动读取或弹窗。';
+ let sp=document.getElementById('qStorePath');if(sp)sp.textContent=st.storePath;
+ // 账号集合没变就不重建列表（不跳屏、保滚动与焦点），只更新每账号结果区
+ let sig=st.accounts.map(a=>a.id+':'+a.name+':'+a.hasCookie+':'+a.hasProfile).join('|')+'#'+running;
+ if(sig!=quotaSig){quotaSig=sig;quotaRenderList(st,running)}
+ st.accounts.forEach(a=>{let el=document.getElementById('qres-'+a.id);if(el)el.innerHTML=quotaResultHtml(a,job)});
+ let sel=document.getElementById('qCookieSel');
+ if(sel&&sel.dataset.sig!=sig){sel.dataset.sig=sig;let cur=quotaSel||sel.value;
+  sel.innerHTML=st.accounts.map(a=>`<option value="${a.id}">${esc(a.name)}${a.hasCookie?'（已保存 Cookie）':''}</option>`).join('')||'<option value="">先添加账号</option>';
+  if([...sel.options].some(o=>o.value==cur))sel.value=cur;quotaSel=sel.value;
+  sel.onchange=()=>quotaSel=sel.value}
+ clearTimeout(quotaTimer);
+ if(running)quotaTimer=setTimeout(quotaRefresh,800);
+}
+function quotaResultHtml(a,job){
+ let h='';
+ if(job.state=='running'&&job.currentId==a.id)h+='<div class="warn">正在读取…'+(job.attempt>1?'（重试 '+(job.attempt-1)+'/2）':'')+'</div>';
+ let r=a.last;
+ if(r){h+='<div><b>'+esc(r.planLabel)+'</b> '+esc(r.valueLabel)+
+   (r.percentRemaining!=null?'，剩余 <b>'+r.percentRemaining+'%</b>':'')+
+   (r.quotaStatus?' <span class="small">状态 '+esc(r.quotaStatus)+'</span>':'')+'</div>';
+  if(r.percentUsed!=null)h+='<div class="qbar"><i style="width:'+r.percentRemaining+'%"></i></div>';
+  if(r.resetsAtMs)h+='<div class="small">'+fmtReset(r.resetsAtMs)+'</div>';
+  else if(r.subtext)h+='<div class="small">'+esc(r.subtext)+'</div>';
+  if(r.topupLabel)h+='<div>'+esc(r.topupLabel)+'：'+esc(r.topupValue||'')+
+    (r.topupBalance!=null&&r.topupTotal!=null?' <span class="small">余额 '+r.topupBalance+' / 总量 '+r.topupTotal+'，从不过期</span>':'')+'</div>';
+  h+='<div class="small">真实读于 '+esc(r.readAt)+'（'+(r.source=='cookie'?'Cookie 接口':'登录窗口')+'）</div>'}
+ else h+='<div class="small">尚未真实读取</div>';
+ if(a.lastError)h+='<div class="err">上次读取失败：'+esc(a.lastError)+'</div>';
+ return h;
+}
+function quotaRenderList(st,running){
+ let list=document.getElementById('qList');if(!list)return;
+ if(!st.accounts.length){list.innerHTML='<div class="card">还没有账号。先在上面添加账号名，再窗口登录或粘贴 Cookie。</div>';return}
+ list.innerHTML=st.accounts.map(a=>`<div class="card"><b>${esc(a.name)}</b>
+  <span class="small">${a.hasCookie?'已保存 Cookie（后台直接读，不弹窗）':(a.hasProfile?'已有独立登录窗口（更新时依次打开确认）':'未登录（更新时打开独立登录窗口）')}</span>
+  <div id="qres-${a.id}" style="margin:8px 0"></div>
+  <div class="row">
+   <button class="btn" data-qact="one" data-qid="${a.id}" ${running?'disabled':''}>更新这个</button>
+   <button class="btn ghost" data-qact="webview" data-qid="${a.id}" ${running?'disabled':''}>窗口登录并读取</button>
+   ${a.hasCookie?`<button class="btn ghost" data-qact="cookie" data-qid="${a.id}" ${running?'disabled':''}>用 Cookie 读取</button>`:''}
+   <button class="btn danger" data-qact="del" data-qid="${a.id}" data-qname="${esc(a.name)}" ${running?'disabled':''}>删除账号</button>
+  </div></div>`).join('');
+ list.querySelectorAll('[data-qact]').forEach(b=>b.onclick=()=>quotaAccountAct(b.dataset.qact,b.dataset.qid,b.dataset.qname));
+}
+async function quotaAccountAct(act,id,name){
+ if(act=='del'){if(!confirm('删除账号「'+name+'」？它的独立登录目录和已保存 Cookie 会一起删除。'))return;
+  let r=await quotaFetch('/api/quota/accounts',{op:'delete',id});if(!r.ok)alert(r.msg);quotaSig='';quotaRefresh();return}
+ quotaUpdate([id],act=='one'?'':act);
+}
+async function quotaUpdate(ids,source){
+ let r=await quotaFetch('/api/quota/update',{ids:ids||[],source:source||''});
+ if(!r.ok){alert(r.msg||'启动更新失败');return}
+ quotaSig='';quotaRefresh();
+}
+async function quotaCancel(){await quotaFetch('/api/quota/cancel',{});quotaRefresh()}
+async function quotaAdd(){
+ let inp=document.getElementById('qNewName'),name=inp.value.trim();if(!name){alert('请填账号名');return}
+ let r=await quotaFetch('/api/quota/accounts',{op:'add',name});
+ if(!r.ok){alert(r.msg);return}inp.value='';quotaSig='';quotaRefresh();
+}
+async function quotaSaveCookie(){
+ let sel=document.getElementById('qCookieSel'),ta=document.getElementById('qCookie');
+ if(!sel.value){alert('先添加并选择账号');return}
+ if(!ta.value.trim()){alert('请先粘贴 Cookie');return}
+ let r=await quotaFetch('/api/quota/accounts',{op:'set_cookie',id:sel.value,cookie:ta.value});
+ ta.value=''; // 无论成败都清掉输入框，不在界面留 Cookie
+ if(!r.ok){alert(r.msg);return}
+ alert('Cookie 已保存到本机。可点「一键更新全部」或该账号的「用 Cookie 读取」验证。');
+ quotaSig='';quotaRefresh();
+}
+async function quotaClearCookie(){
+ let sel=document.getElementById('qCookieSel');if(!sel.value)return;
+ if(!confirm('清除该账号已保存的 Cookie？'))return;
+ let r=await quotaFetch('/api/quota/accounts',{op:'clear_cookie',id:sel.value});
+ if(!r.ok)alert(r.msg);quotaSig='';quotaRefresh();
+}
+
+
+// ---- 叠话四格 ----
+let quadState=null,quadSig='';
+async function quadFetch(body){let r=await fetch('/api/quad',{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});return r.json()}
+async function quadRefresh(){
+ let st;try{st=await quadFetch()}catch(e){return}
+ if(!st.ok||page!='叠话')return;quadState=st;
+ let grid=document.getElementById('quadGrid');if(!grid)return;
+ // 签名不变不重建（保输入焦点/滚动）；发送中状态变化才更新
+ let sig=JSON.stringify(st.cells.map(c=>[c.accountId,c.status,c.history.length,c.note]))+'#'+st.accounts.length;
+ let typing=document.activeElement&&document.activeElement.id&&document.activeElement.id.startsWith('quadIn');
+ if(sig==quadSig&&grid.children.length==4)return;
+ if(typing&&st.cells.every(c=>c.status!='sending'))return;
+ quadSig=sig;
+ if(!st.accounts.length){grid.innerHTML='<div class="card">还没有账号。先到「额度」页添加账号并窗口登录一次，叠话四格就能选这些账号对话。</div>';return}
+ grid.innerHTML=st.cells.map(c=>`<div class="card quadCell">
+   <div class="quadHead"><span class="dot ${c.status}"></span>
+   <select onchange="quadSelect(${c.index},this.value)">
+     <option value="">选账号…</option>
+     ${st.accounts.map(a=>`<option value="${a.id}" ${a.id==c.accountId?'selected':''}>${esc(a.name)}</option>`).join('')}
+   </select>
+   <button class="btn ghost" style="flex:0 0 64px;height:42px" onclick="quadClear(${c.index})">清空</button></div>
+   <div class="small" style="margin:6px 0">${c.status=='sending'?'发送中，回复好了自动回填…':esc(c.note||'')}</div>
+   <div class="quadMsgs" id="quadMsgs${c.index}">${c.history.map(m=>`<div class="msg ${m.role=='user'?'me':''}">${rich(m.text)}<br><span class="small">${esc(m.ts)}</span></div>`).join('')||'<div class="small">暂无对话，底部单独发或顶部四格同时发。</div>'}</div>
+   <div class="row"><input id="quadIn${c.index}">
+   <button class="btn" style="flex:0 0 84px" ${c.status=='sending'?'disabled':''} onclick="quadSendOne(${c.index})">发送</button></div>
+  </div>`).join('');
+ st.cells.forEach(c=>{let el=document.getElementById('quadMsgs'+c.index);if(el)el.scrollTop=el.scrollHeight});
+}
+async function quadSelect(i,id){quadSig='';await quadFetch({op:'select',cell:i,accountId:id});quadRefresh()}
+async function quadClear(i){if(!confirm('清空这一格的对话记录？'))return;quadSig='';await quadFetch({op:'clear',cell:i});quadRefresh()}
+async function quadSendOne(i){
+ let inp=document.getElementById('quadIn'+i),v=inp.value.trim();if(!v)return;
+ let r=await quadFetch({op:'send',cell:i,prompt:v});
+ if(!r.ok){let m=document.getElementById('quadMsg');if(m)m.textContent=r.msg||'发送失败';return}
+ quadSig='';quadRefresh();
+}
+async function quadSendAll(){
+ let inp=document.getElementById('quadAll'),v=inp.value.trim();if(!v)return;
+ let r=await quadFetch({op:'send_all',prompt:v});
+ let m=document.getElementById('quadMsg');
+ if(m)m.textContent=r.ok?('已同时发给 '+r.started+' 格'+(r.msg?'；'+r.msg:'')):(r.msg||'发送失败');
+ if(r.ok)inp.value='';
+ quadSig='';quadRefresh();
+}
+
+async function pcSetAuth(id,name,on){if(on&&!confirm('授权「'+name+'」控制这台电脑？可随时撤销。'))return;await fetch('/api/pc/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({member_id:String(id),name,enabled:on})});await load();render()}
+async function pcOp(op,extra={}){let who=document.getElementById('pcWho');let id=who?who.value:'';if(!id){alert('还没有已授权成员，先在授权页打开');return}let m=members.find(x=>String(x.id)==id);let r=await (await fetch('/api/pc/op',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({member_id:id,name:m?m.name:'',op,...extra})})).json();if(!r.ok){alert(r.msg||'失败')}else{if(r.url)pcShot=r.url;if(r.output!==undefined)pcOut=r.output;if(r.items){pcFiles=r;pcPath=r.path}}await load();render()}
+async function pcRunCmd(){let c=document.getElementById('pcCmd').value;if(!c.trim())return;if(!confirm('确认运行命令？\n'+c))return;pcOp('run_cmd',{cmd:c,confirm:true})}
+async function netRefresh(){try{let s=await (await fetch('/api/net/status')).json();let el=document.getElementById('netStatus');if(!el)return;
+ el.innerHTML='可用线路：'+s.routes.map(esc).join(' → ')+(s.lastOk?'<br>上次成功：'+esc(s.lastOk)+'（'+esc(s.lastAt)+'）':'')+(s.lastErr?'<br><span class="err">上次失败：'+esc(s.lastErr)+'</span>':'')}catch(e){}}
+async function saveTok(){await fetch('/api/token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:document.getElementById('tok').value})});await load();render()}
+
+
+// ---- 在线更新：启动自动查（后端）+ 更多页手动查；弹窗不重建页面、不跳屏 ----
+let updState=null,updDismissedCode=0,updPollTimer=null,updUpdatedShown=false;
+function updFmtSize(n){if(n==null||n<0)return'未知大小';if(n<1024)return n+' B';
+ if(n<1048576)return (n/1024).toFixed(1)+' KB';return (n/1048576).toFixed(2)+' MB'}
+async function updFetch(action,post){let r=await fetch('/api/update/'+action,
+ {method:post?'POST':'GET',headers:{'Content-Type':'application/json'}});return r.json()}
+function updOverlay(){let o=document.getElementById('updOverlay');
+ if(!o){o=document.createElement('div');o.id='updOverlay';
+  o.innerHTML='<div id="updBox"></div>';document.body.appendChild(o)}return o}
+function updClose(){updOverlay().style.display='none'}
+function updShowModal(){let st=updState;if(!st||!st.latest)return;
+ let e=st.latest,o=updOverlay(),box=document.getElementById('updBox');
+ let busy=st.applying||st.phase=='downloading'||st.phase=='verifying'||st.phase=='swapping'||st.phase=='restarting';
+ let pct=st.percent>=0?st.percent:0;
+ box.innerHTML=`<h3>Muse中心电脑版有新版 v${esc(e.version_name)}</h3>
+  <div>当前 v${esc(st.currentVersion)} → 新版 v${esc(e.version_name)} · 大小 ${updFmtSize(e.size)} · 来自${esc(e.source||'')}清单</div>
+  ${e.notes?`<div id="updNotes">更新内容：\n${esc(e.notes)}</div>`:''}
+  ${busy?`<div class="bar"><i id="updBar" style="width:${pct}%"></i></div>
+   <div class="small" id="updProgText">${esc(st.message||'正在更新…')}${st.phase=='downloading'?' 已下载 '+updFmtSize(st.progressDone)+' / '+updFmtSize(st.progressTotal)+'（'+pct+'%）':''}</div>`:''}
+  ${st.phase=='error'&&st.error?`<div class="err" style="line-height:1.6">${esc(st.error)}</div>`:''}
+  <div class="small" style="margin-top:8px">点立即更新：自动下载并校验大小与 SHA256，替换旧版后自动重启；失败会明示原因并保留/回滚旧版。</div>
+  <div class="row">
+   ${busy?'':`<button class="btn okb" onclick="updApply()">${st.phase=='error'?'重试更新':'立即更新'}</button>`}
+   ${busy||st.force?'':`<button class="btn ghost" onclick="updSnooze()">稍后</button>`}
+   ${busy?'':`<button class="btn ghost" onclick="updDismiss()">关闭</button>`}
+  </div>`;
+ o.style.display='flex'}
+function updDismiss(){if(updState&&updState.latest)updDismissedCode=updState.latest.version_code;updClose()}
+async function updSnooze(){updDismiss();try{updState=await updFetch('snooze',true)}catch(e){}updPaint()}
+async function updApply(){try{updState=await updFetch('apply',true)}catch(e){
+  alert('启动更新失败：'+e.message);return}
+ updDismissedCode=0;let b=document.getElementById('updBox');if(b)delete b.dataset.errShown;updShowModal();updPaint();updStartPoll()}
+async function updCheckManual(){let btn=document.getElementById('updCheckBtn');
+ if(btn){btn.disabled=true;btn.textContent='检查中…'}
+ try{updState=await updFetch('check',true)}catch(e){
+  alert('检查更新失败：'+e.message)}
+ if(btn){btn.disabled=false;btn.textContent='检查更新'}
+ updPaint();
+ if(updState&&updState.hasUpdate){updDismissedCode=0;updShowModal()}
+ else if(updState&&updState.phase=='error')alert(updState.error||'检查更新失败，稍后重试');
+ else if(updState)alert(updState.message||('已是最新版 v'+VERSION))}
+function updPaint(){let st=updState;if(!st)return;
+ let badge=document.getElementById('updBadge');
+ if(badge)badge.style.display=st.hasUpdate?'':'none';
+ let el=document.getElementById('updStatus');if(!el)return;
+ let mans=(st.manifests||[]).map(m=>m.ok?`${esc(m.name)}清单 v${esc(m.version_name||'')}（${m.version_code}）`
+  :`${esc(m.name)}清单查不到（${esc(m.error||'')}）`).join('；');
+ el.innerHTML=(st.phase=='error'&&st.error?`<span class="err">${esc(st.error)}</span>`
+  :esc(st.message||(st.checking?'正在检查更新…':'尚未检查')))
+  +(st.lastCheckAt?`<br>上次检查 ${esc(st.lastCheckAt)}`:'')
+  +(mans?`<br>双清单：${mans}`:'')
+  +(st.updatedFrom&&st.updatedFrom!=st.currentVersion?`<br><span class="ok">已从 v${esc(st.updatedFrom)} 在线更新到 v${esc(st.currentVersion)}</span>`:'');
+ let ab=document.getElementById('updApplyBtn');
+ if(ab){ab.style.display=st.hasUpdate&&!st.applying?'':'none';
+  if(st.latest)ab.textContent='立即更新到 v'+st.latest.version_name}
+ let cb=document.getElementById('updCheckBtn');
+ if(cb)cb.disabled=!!(st.checking||st.applying)}
+async function updPoll(){try{updState=await updFetch('status')}catch(e){
+  // 更新重启时本机服务会短暂断开：弹窗明示正在重启，不静默
+  let o=document.getElementById('updOverlay');
+  if(o&&o.style.display=='flex'){let box=document.getElementById('updBox');
+   if(box&&!box.dataset.restarting){box.dataset.restarting='1';
+    box.innerHTML='<h3>正在重启新版…</h3><div class="small">旧版已退出，新版窗口马上打开；若没打开，请手动双击 Muse中心电脑版.exe。</div>'}}
+  return}
+ updPaint();
+ let o=document.getElementById('updOverlay'),open=o&&o.style.display=='flex';
+ if(updState.applying||updState.phase=='restarting'){
+  if(open){let bar=document.getElementById('updBar'),tx=document.getElementById('updProgText');
+   if(bar&&tx){let pct=updState.percent>=0?updState.percent:0;bar.style.width=pct+'%';
+    tx.textContent=(updState.message||'正在更新…')+(updState.phase=='downloading'
+     ?' 已下载 '+updFmtSize(updState.progressDone)+' / '+updFmtSize(updState.progressTotal)+'（'+pct+'%）':'')}
+   else updShowModal()}
+  return}
+ if(updState.hasUpdate&&!updState.snoozed&&updState.latest&&
+    updState.latest.version_code!=updDismissedCode&&!open)updShowModal();
+ else if(open&&updState.phase=='error'&&!document.getElementById('updBox').dataset.errShown){
+  updShowModal();document.getElementById('updBox').dataset.errShown='1'}
+ else if(open&&!updState.hasUpdate)updClose();
+ if(updState.updatedFrom&&updState.updatedFrom!=updState.currentVersion&&!updUpdatedShown&&!updState.hasUpdate){
+  updUpdatedShown=true;
+  let oo=updOverlay(),box=document.getElementById('updBox');
+  box.innerHTML=`<h3>已更新到 v${esc(updState.currentVersion)}</h3>
+   <div class="small">在线更新完成（原 v${esc(updState.updatedFrom)}），数据与令牌都在原目录，未丢失。</div>
+   <div class="row"><button class="btn okb" onclick="updClose()">好的</button></div>`;
+  oo.style.display='flex'}}
+function updStartPoll(){if(updPollTimer)return;
+ updPollTimer=setInterval(updPoll,700)}
+
+(async()=>{let t=await (await fetch('/api/token')).json();serverBase=t.serverBase||'';
+ if(!t.hasToken)page='更多';await load();render(true);
+ updPoll();updStartPoll();
+ setInterval(async()=>{await load();if(page=='叠话')quadRefresh();
+  else if(page=='额度')quotaRefresh();else render()},2000)})();
+</script></body></html>

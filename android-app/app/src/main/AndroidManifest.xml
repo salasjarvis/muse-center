@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.musecenter.musedashboard">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+    <application android:allowBackup="false" android:label="Muse中心" android:icon="@drawable/ic_launcher" android:theme="@style/AppTheme" android:usesCleartextTraffic="false">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- 每个槽位一个独立进程 + 独立 WebView 数据目录，登录态互不干扰 -->
+        <activity android:name=".Slot1Activity" android:exported="false" android:launchMode="singleTop" android:process=":slot1" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".Slot2Activity" android:exported="false" android:launchMode="singleTop" android:process=":slot2" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".Slot3Activity" android:exported="false" android:launchMode="singleTop" android:process=":slot3" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".Slot4Activity" android:exported="false" android:launchMode="singleTop" android:process=":slot4" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".Slot5Activity" android:exported="false" android:launchMode="singleTop" android:process=":slot5" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".Slot6Activity" android:exported="false" android:launchMode="singleTop" android:process=":slot6" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".Slot7Activity" android:exported="false" android:launchMode="singleTop" android:process=":slot7" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".Slot8Activity" android:exported="false" android:launchMode="singleTop" android:process=":slot8" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".Slot9Activity" android:exported="false" android:launchMode="singleTop" android:process=":slot9" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".Slot10Activity" android:exported="false" android:launchMode="singleTop" android:process=":slot10" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize"/>
+        <service android:name=".Slot1ChatService" android:exported="false" android:process=":slot1"/>
+        <service android:name=".Slot2ChatService" android:exported="false" android:process=":slot2"/>
+        <service android:name=".Slot3ChatService" android:exported="false" android:process=":slot3"/>
+        <service android:name=".Slot4ChatService" android:exported="false" android:process=":slot4"/>
+        <service android:name=".Slot5ChatService" android:exported="false" android:process=":slot5"/>
+        <service android:name=".Slot6ChatService" android:exported="false" android:process=":slot6"/>
+        <service android:name=".Slot7ChatService" android:exported="false" android:process=":slot7"/>
+        <service android:name=".Slot8ChatService" android:exported="false" android:process=":slot8"/>
+        <service android:name=".Slot9ChatService" android:exported="false" android:process=":slot9"/>
+        <service android:name=".Slot10ChatService" android:exported="false" android:process=":slot10"/>
+        <activity android:name=".QuotaActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".RepliesActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".QuadActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".CenterActivity" android:exported="false" android:launchMode="singleTop" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize"/>
+        <receiver android:name=".ResetReceiver" android:exported="false"/>
+        <!-- 文件交给其他应用打开（Office/压缩包/APK 等）：只读 shared/，靠临时授权 -->
+        <provider android:name=".FileShareProvider" android:authorities="com.musecenter.musedashboard.files" android:exported="false" android:grantUriPermissions="true"/>
+    <receiver android:name=".CenterWidget" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_center_info"/>
+        </receiver>
+    </application>
+</manifest>

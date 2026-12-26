@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 与 UiTokens.java 同值的 XML 令牌：styles/drawable/layout 只引用这里，不写死颜色。
+     中性色带紫调，不用纯中性灰（与 UiTokens 注释一致）。 -->
+<resources>
+    <color name="surface">#FEF7FF</color>
+    <color name="surface_container">#F3EDF7</color>
+    <color name="surface_container_dark">#211F26</color>
+    <color name="on_surface">#1D1B20</color>
+    <color name="on_surface_dark">#E6E0E9</color>
+    <color name="on_surface_variant">#49454F</color>
+    <color name="on_surface_variant_dark">#CAC4D0</color>
+    <color name="outline">#79747E</color>
+    <color name="outline_dark">#938F99</color>
+    <color name="outline_variant">#CAC4D0</color>
+    <color name="outline_variant_dark">#49454F</color>
+    <color name="primary">#5B4BD6</color>
+    <color name="primary_dark_accent">#A78BFA</color>
+    <color name="header_start">#4B3FA0</color>
+    <color name="on_header">#FFFFFF</color>
+    <color name="on_header_sub">#E6E0E9</color>
+</resources>
